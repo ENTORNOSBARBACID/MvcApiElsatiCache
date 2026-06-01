@@ -1,0 +1,40 @@
+@model Coche
+
+@{
+    ViewData["Title"] = "Detalles del Coche";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h1 class="mb-4">@ViewData["Title"]</h1>
+
+            @if (Model != null)
+            {
+                <div class="card">
+                    <img src="@Model.Imagen" class="card-img-top" alt="@Model.Marca @Model.Modelo" style="height: 400px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title">@Model.Marca</h5>
+                        <dl class="row">
+                            <dt class="col-sm-3">ID:</dt>
+                            <dd class="col-sm-9">@Model.IdCoche</dd>
+                            <dt class="col-sm-3">Marca:</dt>
+                            <dd class="col-sm-9">@Model.Marca</dd>
+                            <dt class="col-sm-3">Modelo:</dt>
+                            <dd class="col-sm-9">@Model.Modelo</dd>
+                        </dl>
+                    </div>
+                    <div class="card-footer">
+                        <a asp-action="Index" class="btn btn-secondary">Volver al Listado</a>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-danger" role="alert">
+                    El coche solicitado no existe.
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,41 @@
+@model List<Coche>
+
+@{
+    ViewData["Title"] = "Mis Favoritos";
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>@ViewData["Title"]</h1>
+        <a asp-action="Index" class="btn btn-secondary">Volver al Catálogo</a>
+    </div>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="row">
+            @foreach (var coche in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="@coche.Imagen" class="card-img-top" alt="@coche.Marca @coche.Modelo" style="height: 250px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">@coche.Marca</h5>
+                            <p class="card-text">Modelo: @coche.Modelo</p>
+                            <p class="card-text"><small class="text-muted">ID: @coche.IdCoche</small></p>
+                            <a asp-action="Details" asp-route-id="@coche.IdCoche" class="btn btn-primary">Ver Detalles</a>
+                            <a asp-action="EliminarFavoritos" asp-route-id="@coche.IdCoche" class="btn btn-danger" onclick="return confirm('¿Estás seguro de que deseas eliminar este coche de favoritos?')">
+                                <i class="bi bi-trash"></i> Eliminar de Favoritos
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info" role="alert">
+            No tienes coches en tu lista de favoritos. <a asp-action="Index">Explora el catálogo</a>
+        </div>
+    }
+</div>
